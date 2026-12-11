@@ -1,0 +1,2 @@
+VERI ERISILEBILIRLIGI
+Analizleri destekleyen kod ve turetilmis gunluk hata toplamlari [DEPO DOI/URL] adresinde acik olarak paylasilmaktadir. Acik veri deneyleri surumlu Penmanshiel, Kelmarsh ve Hill of Towie arsivlerini [33]-[35] kullanmaktadir. Kaynak sahaya ait gizli operator kayitlari yeniden dagitilmamaktadir; depo, raporlanan hesaplamalarin denetlenmesi icin gereken analiz kodunu, on isleme kontrollerini, model ayarlarini ve turetilmis toplu sonuclari icermektedir.

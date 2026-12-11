@@ -1,0 +1,2 @@
+DATA AVAILABILITY
+Code and derived daily error sums supporting the analyses are publicly available at [REPOSITORY DOI/URL]. The public experiments use the versioned Penmanshiel, Kelmarsh and Hill of Towie archives [33]-[35]. The confidential source-site operator records are not redistributed; the repository provides the analysis code, preprocessing checks, model settings and derived aggregate results needed to audit the reported calculations.
