@@ -1,0 +1,10 @@
+site,family,fixed_vs_persistence,fixed_vs_continuous,gain_over_persistence,share_of_gain_pct
+Penmanshiel,Linear,-3.08,0.4,3.48,11
+Penmanshiel,LightGBM,-1.84,0.68,2.53,27
+Penmanshiel,GRU,-2.69,0.52,3.21,16
+Kelmarsh,Linear,-5.52,0.31,5.83,5
+Kelmarsh,LightGBM,-4.21,0.7,4.91,14
+Kelmarsh,GRU,-5.23,0.47,5.7,8
+HillofTowie,Linear,-5.15,1.48,6.63,22
+HillofTowie,LightGBM,-4.25,1.91,6.16,31
+HillofTowie,GRU,-5.07,1.79,6.86,26

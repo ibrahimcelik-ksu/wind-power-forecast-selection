@@ -1,41 +1,15 @@
-"""Matched six-lead GRU and bidirectional LSTM weather ablation from the raw workbook."""
-import argparse
+"""Six-lead GRU trained with squared or absolute loss (Adam, three seeds), used by all GRU experiments."""
 import copy
-from pathlib import Path
-from concurrent.futures import ProcessPoolExecutor
-from transfer_study import read_turbine, HORIZONS
 import numpy as np
-import pandas as pd
 from scipy.special import expit
-from threadpoolctl import threadpool_limits
 
 def initialize(kind, seed):
     rng=np.random.default_rng(seed)
-    width=8 if kind=='GRU' else 6
+    width=8
     def block(gates):
         return [rng.normal(0,1/np.sqrt(width+4),(width+4,width*gates)),np.zeros(width*gates)]
-    if kind=='GRU':
-        params=block(2)+block(1);encoded=width
-    else:
-        params=block(4)+block(4);params[1][width:2*width]=1;params[3][width:2*width]=1;encoded=width*2
+    params=block(2)+block(1);encoded=width
     return [a.astype(np.float32) for a in params+[rng.normal(0,.02,(encoded,6)),np.zeros(6)]]
-
-def lstm(x,w,b):
-    h=np.zeros((len(x),w.shape[1]//4),dtype=x.dtype); c=np.zeros_like(h); hist=[]
-    for xt in x.transpose(1,0,2):
-        combined=np.c_[xt,h];g=combined@w+b
-        i,f,o,z=np.split(g,4,axis=1);i,f,o,z=expit(i),expit(f),expit(o),np.tanh(z)
-        c0=c;c=f*c+i*z;ct=np.tanh(c);h=o*ct
-        hist.append((combined,i,f,o,z,c0,ct))
-    return h,hist
-
-def lstm_back(hist,w,dh):
-    dw=np.zeros_like(w);db=np.zeros(w.shape[1],dtype=w.dtype);dc=np.zeros_like(dh)
-    for joined,i,f,o,z,c0,ct in reversed(hist):
-        dc+=dh*o*(1-ct**2)
-        dg=np.c_[dc*z*i*(1-i),dc*c0*f*(1-f),dh*ct*o*(1-o),dc*i*(1-z*z)]
-        dw+=joined.T@dg;db+=dg.sum(0);dh=(dg@w.T)[:,4:];dc=dc*f
-    return [dw,db]
 
 def gru(x,w,b,wc,bc):
     h=np.zeros((len(x),len(b)//2),dtype=x.dtype);history=[]
@@ -54,10 +28,7 @@ def gru_back(history,w,wc,dh):
     return [dw,db,dwc,dbc]
 
 def forward(x,params,kind):
-    if kind=='GRU':
-        h,history=gru(x,*params[:4]);cache=history
-    else:
-        a,ca=lstm(x,*params[:2]);b,cb=lstm(x[:,::-1],*params[2:4]);h=np.c_[a,b];cache=(ca,cb)
+    h,history=gru(x,*params[:4]);cache=history
     return h@params[4]+params[5],(h,cache)
 
 def gradients(x,y,params,kind,loss):
@@ -67,11 +38,7 @@ def gradients(x,y,params,kind,loss):
     else:
         dy=2*dif/dif.size
     dh=dy@params[4].T
-    if kind=='GRU':
-        grad=gru_back(cache,params[0],params[2],dh)
-    else:
-        left,right=np.split(dh,2,axis=1)
-        grad=lstm_back(cache[0],params[0],left)+lstm_back(cache[1],params[2],right)
+    grad=gru_back(cache,params[0],params[2],dh)
     return [*grad,h.T@dy,dy.sum(0)]
 
 def check_gradient(kind,loss):
@@ -105,38 +72,3 @@ def train(x,y,xv,yv,kind,seed,loss):
         if val<best:
             best=val;checkpoint=copy.deepcopy(params);best_epoch=epoch
     return checkpoint,best_epoch
-
-def run(job):
-    year,kind,mode,cache,outdir,loss=job;cap=1500 if year==2016 else 2500
-    d=pd.read_pickle(cache).loc[f'{year}-04-17':f'{year+1}-03-31'].copy()
-    P=d.P.to_numpy()/cap;V=d.W.to_numpy();tp=d.temp.mask(d.temp.eq(0)).ffill(limit=6)
-    pr=d.press.mask(d.press.round(1).eq(904)|~d.press.between(850,930)).ffill(limit=6)
-    rho=100*pr/(287.05*(273.15+tp))
-    X=np.column_stack([P,V,tp if mode=='Raw T,p' else rho if mode=='Density' else np.zeros(len(d)),
-                       pr if mode=='Raw T,p' else np.zeros(len(d))])
-    idx=np.arange(23,len(d)-6);lag=idx[:,None]+np.arange(-23,1);future=idx[:,None]+HORIZONS
-    good=np.isfinite(P[lag]).all(1)&np.isfinite(V[lag]).all(1)&np.isfinite(P[future]).all(1)
-    idx,lag,future=idx[good],lag[good],future[good];t=d.index
-    tr=np.flatnonzero(t[future[:,-1]]<pd.Timestamp(f'{year}-12-01'))[::3]
-    va=(t[idx]>=pd.Timestamp(f'{year}-12-01'))&(t[future[:,-1]]<pd.Timestamp(f'{year+1}-01-01'))
-    te=t[idx]>=pd.Timestamp(f'{year+1}-01-01')
-    mu=np.nanmean(X[lag[tr]].reshape(-1,4),axis=0);sd=np.nanstd(X[lag[tr]].reshape(-1,4),axis=0)
-    X=np.nan_to_num((X-mu)/np.where(sd>1e-8,sd,1)).astype('f');windows=X[lag];y=(P[future]-P[idx,None]).astype('f')
-    b=P[idx[te],None];truth=P[future[te]];wind=V[idx[te]];preds=[];epochs=[]
-    with threadpool_limits(limits=1):
-        for seed in [17,41,73]:
-            ck,e=train(windows[tr],y[tr],windows[va],y[va],kind,seed,loss)
-            preds.append(np.clip(b+predict(windows[te],ck,kind),0,1.05));epochs.append(e)
-    pred=np.mean(preds,axis=0);rows=[]
-    tag=loss
-    # Transient predictions permit paired comparisons; raw records are not distributed.
-    np.savez_compressed(outdir/f'{year}_{kind}_{tag}.npz',t=t[idx[te]].to_numpy(),y=truth,p=pred)
-    for j,h in enumerate(HORIZONS):
-        for band,mask in [('all',np.ones(len(b),bool)),('<5',wind<5),('5-11',(wind>=5)&(wind<11)),('>=11',wind>=11)]:
-            err=(pred-truth)[mask,j];rmse=np.sqrt(np.mean(err*err));base=np.sqrt(np.mean(((b-truth)[mask,j])**2))
-            rows.append([cap,kind,mode,h*10,band,len(tr),int(va.sum()),int(mask.sum()),*epochs,
-                         100*rmse,100*base,rmse*cap,np.mean(abs(err))*cap,100*(1-rmse/base)])
-    print(year,kind,loss,epochs,flush=True)
-    return pd.DataFrame(rows,columns=['capacity_kw','architecture','input','horizon_min','wind_bin_ms','n_train','n_valid','n_test',
-                         'epoch_17','epoch_41','epoch_73','nrmse_pct','pers_nrmse_pct','rmse_kw','mae_kw','skill_pct'])
-

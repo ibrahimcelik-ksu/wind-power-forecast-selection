@@ -7,7 +7,7 @@ authors:
     given-names: "Ibrahim"
     orcid: "https://orcid.org/0000-0001-5923-554X"
     affiliation: "Kahramanmaras Sutcu Imam University"
-version: "1.1.0"
+version: "1.2.0"
 date-released: "2026-12-13"
 license: CC-BY-4.0
 repository-code: "https://github.com/ibrahimcelik-ksu/wind-power-forecast-selection"

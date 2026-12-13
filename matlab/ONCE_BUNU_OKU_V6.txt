@@ -15,9 +15,9 @@ Ayrinti: PYTHON_LIGHTGBM_KURULUMU.txt
 
 V6 DEGISIKLIKLERI (kod mantigi degismedi)
 - Denklem_kaynaklari.txt makalenin son haline gore yeniden yazildi (26 denklem, makaledeki kaynaklar).
-- ag_egit.m aciklamasi: Denklem (2)-(8) ve (11)-(13).
+- ag_egit.m aciklamasi: Denklem (2)-(8).
 - veri/transformer_sekil_verileri.csv sekil numaralari makaleye gore 6-9 yapildi.
-- OKU_BENI.txt: Transformer referansi makaledeki [37], sekil ve Tablo IX aciklamalari guncellendi.
+- OKU_BENI.txt: Transformer referansi makaledeki [36], sekil ve Tablo IX aciklamalari guncellendi.
 - arsiv_kontrol.m: Tablo IX mesajinda kontrol edilen satirlar acik yazildi.
 - Kaynak tesisin adi pakette anonimlestirildi. Varsayilan veri dosyasi adi artik "source_site_data.xlsx".
   Kendi Excel dosyanizi bu adla paket klasorune koyun, ya da komut dosya secme penceresini

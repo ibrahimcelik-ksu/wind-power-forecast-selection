@@ -25,7 +25,7 @@ Bundan sonra:
     ADIM2_kaynak_modellerini_calistir
 
 LightGBM icin MATLAB'in Python ortami lightgbm ve scipy paketlerini gorebilmelidir.
-GRU/BiLSTM/Transformer icin Deep Learning Toolbox gerekir.
+GRU/Transformer icin Deep Learning Toolbox gerekir.
 LAD icin Optimization Toolbox gerekir.
 
 Bu paket veri dosyanizi icermiyor.

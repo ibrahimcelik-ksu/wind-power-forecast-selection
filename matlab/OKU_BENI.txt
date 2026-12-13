@@ -18,8 +18,8 @@ MATLAB eğitimi için üç tohum ve on epoch kullanılır. İşlemci ve rastgele
 sayı üreteci farkları nedeniyle yeniden eğitim skorları değişebilir.
 veri/transformer_sekil_verileri.csv makaledeki dış saha Şekil 6–9 serilerinin
 arşividir. Yerel eğitim komutu dış saha ağlarını yeniden eğitmez.
-Referans: makaledeki [37], S. Ahmed vd., Circuits Syst. Signal Process., 2023.
-https://doi.org/10.1007/s00034-023-02454-8 . Denklemler makalede (14)–(19)'dur.
+Referans: makaledeki [36], S. Ahmed vd., Circuits Syst. Signal Process., 2023.
+https://doi.org/10.1007/s00034-023-02454-8 . Denklemler makalede (11)–(16)'dır.
 Bu sürümün MATLAB komutları geliştirme ortamında çalıştırılamadı. İlk iki
 komut yerel kurulumunuzda ileri geçişi ve eğitim yolunu kontrol eder.
 
@@ -56,11 +56,11 @@ Beklenen eğitim / doğrulama / test başlangıç sayıları:
     1,5 MW   10608 / 4285 / 11341
     2,5 MW   10618 / 4458 / 12954
 
-    T = kaynak_deneyi("source_site_data.xlsx",["GRU-MAE","GRU-MSE","BiLSTM-MSE"]);
+    T = kaynak_deneyi("source_site_data.xlsx",["GRU-MAE","GRU-MSE"]);
     T = kaynak_deneyi("source_site_data.xlsx");
     disp(T(T.Ufuk_dk==60 & T.Kural=="Sürekli",:))
 İkinci komut tüm modelleri içerir. Sonuçlar kaynak_sonuclari.csv dosyasına
-yazılır. GRU/BiLSTM için Deep Learning Toolbox, düzgün mutlak kayıplı
+yazılır. GRU ve Transformer için Deep Learning Toolbox, düzgün mutlak kayıplı
 doğrusal model (LAD) için Optimization Toolbox gerekir. Ridge ve süreklilik
 temel MATLAB ile çalışır. Kısmi model listesi seçerek diğer bağımlılıkları
 atlayabilirsiniz. Her çalıştırma iki süreklilik referansını da verir.
@@ -75,8 +75,8 @@ MATLAB içinde pyenv komutuyla yorumlayıcı yolunu kontrol edin. Tam deney
 Yöntem ve yorum
 Girdi her başlangıç için geçmiş 24 güç–rüzgâr çiftidir. Test hedefi altı
 gelecekteki on dakikalık aralığın ortalama gücüdür. Eğitimde her üç uygun
-başlangıçtan biri alınır. Ölçekleme yalnız eğitimden hesaplanır. GRU ve
-BiLSTM tekrarlaması ve Adam güncellemesi MATLAB'da yapılır. Başlangıç
+başlangıçtan biri alınır. Ölçekleme yalnız eğitimden hesaplanır. GRU
+tekrarlaması ve Adam güncellemesi MATLAB'da yapılır. Başlangıç
 tohumları 17/41/73'tür. Ağ çıktıları başlangıç başına [0,1.05] aralığına
 kırpılır ve üç tahmin ortalanır. Yerel bant kuralı her ufukta aralık ayı
 hatalarıyla seçilir. Eğri eşikleri eğitim dönemi gözlemlerine dayanır.

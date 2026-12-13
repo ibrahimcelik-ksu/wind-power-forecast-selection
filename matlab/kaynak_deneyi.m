@@ -2,9 +2,9 @@ function sonuc = kaynak_deneyi(dosya,modeller)
 % İki türbin dönemini özgün işletmeci Excel dosyasından ayrı ayrı eğitir.
 arguments
     dosya (1,1) string
-    modeller (1,:) string = ["Ridge","LAD","GRU-MAE","GRU-MSE","BiLSTM-MSE","LightGBM-MAE","LightGBM-MSE","Transformer-MAE","Transformer-MSE"]
+    modeller (1,:) string = ["Ridge","LAD","GRU-MAE","GRU-MSE","LightGBM-MAE","LightGBM-MSE","Transformer-MAE","Transformer-MSE"]
 end
-izinli = ["Ridge","LAD","GRU-MAE","GRU-MSE","BiLSTM-MSE","LightGBM-MAE","LightGBM-MSE","Transformer-MAE","Transformer-MSE"];
+izinli = ["Ridge","LAD","GRU-MAE","GRU-MSE","LightGBM-MAE","LightGBM-MSE","Transformer-MAE","Transformer-MSE"];
 assert(all(ismember(modeller,izinli)),"Bilinmeyen model adı.");
 opts = detectImportOptions(dosya,'VariableNamingRule','preserve');
 opts = setvartype(opts,{'ActivePower (avg )','Wind speed(avg )'},'double');

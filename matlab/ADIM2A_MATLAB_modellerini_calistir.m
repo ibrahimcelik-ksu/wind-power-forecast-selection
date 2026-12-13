@@ -1,10 +1,10 @@
-% Python gerektirmeyen modeller: Ridge, LAD, GRU, BiLSTM, Transformer.
+% Python gerektirmeyen modeller: Ridge, LAD, GRU, Transformer.
 paket_hazirla();
 dosya = veri_dosyasi_bul("");
 veri_dogrula(dosya);
 transformer_kontrol;
 transformer_egitim_kontrol;
-modeller = ["Ridge","LAD","GRU-MSE","GRU-MAE","BiLSTM-MSE", ...
+modeller = ["Ridge","LAD","GRU-MSE","GRU-MAE", ...
             "Transformer-MSE","Transformer-MAE"];
 T = kaynak_deneyi(dosya,modeller);
 writetable(T,fullfile(fileparts(mfilename('fullpath')),'kaynak_sonuclari_MATLAB.csv'));
