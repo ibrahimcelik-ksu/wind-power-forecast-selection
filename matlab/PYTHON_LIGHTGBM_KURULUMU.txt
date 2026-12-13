@@ -1,0 +1,20 @@
+MATLAB R2024a + LIGHTGBM
+========================
+R2024a'nin resmi destekledigi CPython surumleri: 3.9, 3.10, 3.11.
+En pratik secim: Python 3.11 64-bit (python.org kurulum paketi).
+Microsoft Store Python kullanmayin.
+
+1) Python 3.11 64-bit kurun.
+2) Windows Komut Istemi'nde GERCEK python.exe yolunuzla:
+   "C:\Users\KULLANICI\AppData\Local\Programs\Python\Python311\python.exe" -m pip install --upgrade pip
+   "C:\Users\KULLANICI\AppData\Local\Programs\Python\Python311\python.exe" -m pip install numpy scipy lightgbm
+3) MATLAB'i kapatip acin.
+4) MATLAB'da (yolu kendi bilgisayariniza gore degistirin):
+   pyenv(Version="C:\Users\KULLANICI\AppData\Local\Programs\Python\Python311\python.exe",ExecutionMode="OutOfProcess")
+5) Kontrol:
+   ADIM2_python_kontrol
+6) Basariliysa tum modeller:
+   ADIM2B_LightGBM_dahil_tum_modeller
+
+Python kurmadan once diger modelleri calistirmak icin:
+   ADIM2A_MATLAB_modellerini_calistir

@@ -1,69 +1,34 @@
-# Wind-power forecasting reproducibility package
+# Reproducibility package
 
-This repository accompanies the manuscript:
+İ. Çelik, "Evaluating Power-Curve-Based Rules for Using Machine-Learning Wind Power Forecasts Instead of Persistence: A Multi-Site Intra-Hour Study", submitted to IEEE Access.
 
-**Evaluating Power-Curve-Based Rules for Using Machine-Learning Wind Power Forecasts Instead of Persistence: A Multi-Site Intra-Hour Study**
+The package contains the analysis code, preprocessing checks, model settings and derived aggregate results (daily error sums and summary tables). Raw operator records of the anonymous source installation are confidential and are not included. The public SCADA inputs needed for a full refit of the external experiments are in the companion file Transformer_SCADA_Inputs.zip of this record.
 
-Author: Ibrahim Celik, Kahramanmaras Sutcu Imam University.
+## Folders
 
-## What is included
+| Folder | Content | Language |
+|---|---|---|
+| python/ | Source installation, external three-family experiment, power-curve rule, equal-count controls, additional 2016 quarter, larger GRU, source Transformer | Python 3.12 |
+| transformer_external/ | Supplementary Transformer at the three external farms (independent JAX implementation) and Figures 6–9 | Python |
+| matlab/ | MATLAB re-implementation of the source models and checks against the archived results | MATLAB R2023b or later |
 
-- `code/source_matlab/`: verified MATLAB implementation of the source-site preprocessing, persistence, Ridge, LAD, LightGBM bridge, GRU/BiLSTM/Transformer routines, operating-curve thresholds and manuscript-result checks.
-- `code/source_python_gru/`: retained NumPy GRU loss-function experiment code.
-- `code/source_python_bilstm/`: retained Python BiLSTM comparison code.
-- `code/external_transformer/`: JAX Transformer encoder, fold runner, summary/plot code and public-data preparation scripts.
-- `derived_data/source_site/`: archived source-site neural-network result summaries.
-- `derived_data/summary_csv/`: manuscript-level aggregate score tables.
-- `derived_data/external_transformer_summaries/`: fold checks and summary tables used for figures and manuscript calculations.
-- `derived_data/daily_archives/external_model_daily_mat.zip`: daily error-sum archives for the primary external model families. These are derived aggregates, not raw SCADA.
-- `derived_data/daily_archives/external_transformer_daily_npz.zip`: daily Transformer error sums/counts for annual and Q4 experiments.
+## Where each result of the paper comes from
 
-The two daily-error archives are kept as ZIP files only to stay below GitHub's browser-upload file-count limit. They can be downloaded and extracted without conversion.
+| Paper items | Folder | Without raw data |
+|---|---|---|
+| Source installation: Tables II, IV, V, VI and IX, Figs. 2–5 | python/source_experiment (archived results in operator_scores.csv, tree.csv, validation/results and access_revision/field_final); Transformer rows in python/access_revision/transformer_source | archived results only, refit needs the private operator workbook |
+| Model settings of Table III | python/validation/code (GRU, BiLSTM, Ridge, LAD), python/source_experiment/lightgbm_source.py and python/access_revision/families/compare.py (LightGBM), python/access_revision/transformer_source/tf_check.py (Transformer) | |
+| External fixed rule and model families: Tables VII and VIII, Figs. 6, 7 and 10 | python/access_revision/families and python/access_revision/multisite | python python/access_revision/families/analyze.py, python python/access_revision/multisite/summarize.py |
+| Power-curve rule and bandwidths: Table X, Fig. 8 | python/access_revision/curve_test | python python/access_revision/curve_test/analyze.py |
+| Equal-count controls and 2016 quarter: Tables XI and XII, Fig. 9 | python/access_revision/frequency (with curve_test) | see python/FREQUENCY_CONTROL.txt |
+| Larger GRU: Table XIII | python/access_revision/larger_gru | python python/access_revision/larger_gru/analyze_strong.py |
+| External Transformer rows of Tables VII, VIII, X, XI and XII, Figs. 6–9 | transformer_external/model | python transformer_external/model/summary.py, python transformer_external/model/tables_tf.py |
 
-## What is not included
+Equation sources are listed in matlab/Denklem_kaynaklari.txt (Turkish) and in Section II of the paper.
 
-The confidential source-site operator SCADA workbook is **not** redistributed. Public raw SCADA files for Penmanshiel, Kelmarsh and Hill of Towie are also not duplicated here; use the DOI links in `docs/THIRD_PARTY_DATA.md`.
-
-To protect source-site confidentiality, the public code refers to the private workbook generically as `source_site_data.xlsx`.
-
-## Quick checks without raw SCADA
-
-Install NumPy and run:
-
-```bash
-python verify_release.py
-```
-
-The script checks the principal summary tables and opens one archived Transformer daily file directly from the ZIP archive.
-
-## Source-site code
-
-The MATLAB routines expect the confidential operator workbook to be supplied locally as `source_site_data.xlsx` or selected interactively. The workbook itself is not part of this public package. The archived derived outputs allow reviewers to audit reported score aggregation without access to the confidential raw records.
-
-The retained NumPy GRU and BiLSTM code can be rerun when the private source workbook is available. Stochastic neural-network retraining can show small environment-dependent numerical differences; the archived score files are retained alongside the training code.
-
-## External Transformer environment
-
-Recorded environment:
-
-```text
-jax==0.5.3
-jaxlib==0.5.3
-numpy==2.3.5
-pandas==2.2.3
-scipy==1.17.0
-scikit-learn==1.8.0
-matplotlib==3.10.8
-```
-
-## Data availability wording
-
-Ready-to-paste English and Turkish statements are in `docs/DATA_AVAILABILITY_EN.txt` and `docs/DATA_AVAILABILITY_TR.txt`. Replace the repository placeholder with the final GitHub URL or Zenodo DOI before manuscript submission.
-
-## Integrity
-
-`MANIFEST_SHA256.txt` records SHA-256 hashes of every file in this release.
-
-## License
-
-See `LICENSE_NOTE.md`. No license has been selected automatically.
+## Notes
+- Further instructions: python/README.md (external experiment and public-data refit), python/MODEL_COMPARISON.md (model families), python/CURVE_EXPERIMENT.md (power-curve rule), python/FREQUENCY_CONTROL.txt (equal-count controls), python/source_experiment/README.txt (source installation), transformer_external/README.txt, matlab/OKU_BENI.txt (Turkish).
+- Site codes A15 and A25 denote the 1.5 MW and 2.5 MW periods of the anonymous source installation.
+- All errors are in kW. Negative differences favor the first-named forecast.
+- Pointwise intervals use paired circular seven-day block bootstrap with 2,000 replicates. Holm families are described in Section II-G to II-I of the paper.
+- Public data: C. Plumley and R. Takeuchi, Penmanshiel wind farm data v3, doi:10.5281/zenodo.16807304, and Kelmarsh wind farm data v4, doi:10.5281/zenodo.16807551; A. Clerc and E. Lingkan, Hill of Towie wind farm open dataset v2.0.0, doi:10.5281/zenodo.20204946 (CC BY 4.0).

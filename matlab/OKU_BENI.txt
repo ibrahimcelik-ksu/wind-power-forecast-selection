@@ -1,0 +1,88 @@
+TRANSFORMER İLE BAŞLANGIÇ
+ZIP içeriğini bir klasöre açıp MATLAB Current Folder olarak bu klasörü seçin.
+1. transformer_kontrol              % temel MATLAB, sabit örnekle ileri geçiş
+2. transformer_egitim_kontrol       % Deep Learning Toolbox, sentetik eğitim testi
+3. Gerçek türbin dönemleri için kendi Excel dosyanızın yolunu verin:
+   T = kaynak_deneyi("Anonim Veri.xlsx",["Transformer-MAE","Transformer-MSE"]);
+   disp(T(T.Ufuk_dk==60 & startsWith(T.Model,"Transformer"),:))
+Varsayılan model listesi iki Transformer seçeneğini de içerir. RAM ve süre
+kullanımını azaltmak için yalnız istenen modeli seçebilirsiniz.
+MAE/MSE, eğitilen kayıptır. İki ağın test tablosunda da MAE ve RMSE raporlanır.
+Her ağ 24 ölçümü kullanır ve altı doğrudan normalize güç artışı üretir.
+İki başlık (8 bileşen/başlık), 16 boyutlu gömme, öğrenilen konum vektörü,
+32 birimli ReLU katmanı ve iki artık bağlantı sonrası normalizasyon kullanılır.
+Tek katmanda okuma yalnız son konumdan yapıldığı için o konumun sorgusu
+geçmişteki 24 anahtar ve değer üzerinde hesaplanır. Karar kuralları ile
+doğrulama/test orijinleri diğer modellerle aynıdır. İki yerel dönem ayrı eğitilir.
+MATLAB eğitimi için üç tohum ve on epoch kullanılır. İşlemci ve rastgele
+sayı üreteci farkları nedeniyle yeniden eğitim skorları değişebilir.
+veri/transformer_sekil_verileri.csv makaledeki dış saha Şekil 6–9 serilerinin
+arşividir. Yerel eğitim komutu dış saha ağlarını yeniden eğitmez.
+Referans: makaledeki [37], S. Ahmed vd., Circuits Syst. Signal Process., 2023.
+https://doi.org/10.1007/s00034-023-02454-8 . Denklemler makalede (14)–(19)'dur.
+Bu sürümün MATLAB komutları geliştirme ortamında çalıştırılamadı. İlk iki
+komut yerel kurulumunuzda ileri geçişi ve eğitim yolunu kontrol eder.
+
+Saat içi rüzgâr gücü tahmini | MATLAB uygulaması
+
+Başlangıç
+ZIP içeriğini tek klasöre açın. MATLAB'da bu klasörü Current Folder olarak seçin.
+Kod güncel masaüstü MATLAB sözdizimini kullanır (önerilen R2023b veya sonrası).
+Sonuç dosyaları çalışılan klasöre yazılır. Aynı adlı çıktılar yeni çalıştırmada güncellenir.
+
+1. MAKALEDEKİ SAYILARI İNCELEME
+    arsiv_kontrol
+Ham Excel dosyası gerektirmez. Ana panel ve 2016 son çeyreği için günlük
+toplamlardan altı ufuktaki eşit sayılı ve sürekli kullanım farklarını hesaplar.
+180 farkı arşivdeki özgün sonuçlarla karşılaştırır. Tablo IX'un Doğrusal, LightGBM ve GRU
+satırlarındaki altı MAE farkını
+ve 2.000 tekrarlı yedi günlük blok bootstrap aralıklarını hesaplar. MATLAB'daki
+yeniden örneklemenin rastgele sayı dizisi Python/NumPy'den farklıdır. Nokta
+tahminleri eşleşmelidir. Aralık uçlarında küçük farklar beklenebilir. Özgün
+aralıklar veri/scores.csv içindeki fixed / always satırlarındadır.
+Çıktılar: ana_sonuclar.csv, ceyrek_sonuclari.csv, tablo_IX.csv ve
+esit_sayili_secim.png (600 dpi). Şekil günlük verilerden üretilen yeni Türkçe
+karşılaştırmadır. İngilizce makaledeki numaralı şekillerden ayrı tutulur.
+Günlük MAT dosyaları ana panel için 26, ek çeyrek için 3, kaynak kışları için
+2 değerlendirmeden oluşur. Bunlar yeni eğitim için ham SCADA girdileri değildir.
+
+2. İŞLETMECİ EXCEL DOSYASINDAN YENİDEN EĞİTİM
+    T = kaynak_deneyi("Anonim Veri.xlsx","Ridge");
+Önce hızlı bir Ridge denemesi yapın. Özgün Excel dosyanızı tam yoluyla da
+verebilirsiniz. İlk sayfada 'TIME', 'ActivePower (avg )' ve 'Wind speed(avg )'
+sütunları aranır. Güç kW, hız m/s, zaman yerel işletme kaydındaki gibidir.
+Ham dosya işletmeciye ait olduğundan pakete eklenmemiştir.
+Beklenen eğitim / doğrulama / test başlangıç sayıları:
+    1,5 MW   10608 / 4285 / 11341
+    2,5 MW   10618 / 4458 / 12954
+
+    T = kaynak_deneyi("Anonim Veri.xlsx",["GRU-MAE","GRU-MSE","BiLSTM-MSE"]);
+    T = kaynak_deneyi("Anonim Veri.xlsx");
+    disp(T(T.Ufuk_dk==60 & T.Kural=="Sürekli",:))
+İkinci komut tüm modelleri içerir. Sonuçlar kaynak_sonuclari.csv dosyasına
+yazılır. GRU/BiLSTM için Deep Learning Toolbox, düzgün mutlak kayıplı
+doğrusal model (LAD) için Optimization Toolbox gerekir. Ridge ve süreklilik
+temel MATLAB ile çalışır. Kısmi model listesi seçerek diğer bağımlılıkları
+atlayabilirsiniz. Her çalıştırma iki süreklilik referansını da verir.
+
+LightGBM gerçek Python lightgbm paketini kullanır. MATLAB pyenv ile
+seçtiğiniz Python ortamında lightgbm, scipy, numpy ve scikit-learn bulunmalıdır.
+Örnek kurulum (ilgili Python ortamının terminalinde):
+    python -m pip install lightgbm scipy numpy scikit-learn
+MATLAB içinde pyenv komutuyla yorumlayıcı yolunu kontrol edin. Tam deney
+üç tohumlu ağlar ve iki dönem içerdiğinden Ridge denemesinden daha uzundur.
+
+Yöntem ve yorum
+Girdi her başlangıç için geçmiş 24 güç–rüzgâr çiftidir. Test hedefi altı
+gelecekteki on dakikalık aralığın ortalama gücüdür. Eğitimde her üç uygun
+başlangıçtan biri alınır. Ölçekleme yalnız eğitimden hesaplanır. GRU ve
+BiLSTM tekrarlaması ve Adam güncellemesi MATLAB'da yapılır. Başlangıç
+tohumları 17/41/73'tür. Ağ çıktıları başlangıç başına [0,1.05] aralığına
+kırpılır ve üç tahmin ortalanır. Yerel bant kuralı her ufukta aralık ayı
+hatalarıyla seçilir. Eğri eşikleri eğitim dönemi gözlemlerine dayanır.
+Aynı seed sayıları farklı rastgele sayı üreteçlerinde aynı ağırlıkları vermez.
+Yeni eğitim sonuçları yöntemsel tekrardır. Makaleye ait sayılar için CSV
+referanslarını kullanın. veri/operator_scores.csv, tree.csv, recurrent_control.csv
+özgün yerel model sonuçlarını içerir. MATLAB betikleri dış sahalardaki 41
+türbini ham Zenodo dosyalarından yeniden eğitmez. Dış saha karşılaştırmalarını
+özgün deneyin dağıtılan günlük hata toplamlarından yeniden hesaplar.

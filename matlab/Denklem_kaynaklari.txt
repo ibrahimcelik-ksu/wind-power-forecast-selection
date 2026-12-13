@@ -1,0 +1,18 @@
+Makaledeki denklem numaraları ve kaynakları (makalenin son hali, 26 denklem)
+Köşeli parantezdeki numaralar makalenin kaynakça numaralarıdır.
+
+(1) Anma gücüne bölünen gelecek güç değişimi. Bu çalışmanın hedef tanımı.
+(2)–(5) GRU güncelleme kapısı, sıfırlama kapısı, aday durum ve durum güncellemesi. Ding ve ark. [21], Neurocomputing, 2019, https://doi.org/10.1016/j.neucom.2019.07.058 . Makalede sütun vektörleriyle yazılmıştır. Sıfırlama kapısı tekrarlayan matris çarpımından önce uygulanır (ag_egit.m).
+(6)–(7) Altı çıkışlı doğrusal okuma, [0, 1.05] aralığına kırpma ve üç tohumun güç tahminlerinin ortalaması. Bu çalışmanın uygulaması.
+(8) Eğitim amacı. Kareli ve mutlak hata puanlama fonksiyonları için Gneiting [14], Tablo 1, https://doi.org/10.1198/jasa.2011.r10138 . Kayıp metinde tanımlanır: kareli kayıpta l(u) = u^2, mutlak kayıpta l(u) = |u|.
+(9) Düzgün mutlak kayıplı doğrusal model (LAD). Parantez içindeki terim (eps/2)*phi(u/eps)'ye eşittir, phi(t) = 2*sqrt(1+t^2) - 2. Charbonnier ve ark. [35], IEEE Trans. Image Process., 1997, https://doi.org/10.1109/83.551699 . Eğim cezası (0.005) ve eps = 0.0005 bu çalışmanın ayarlarıdır (kaynak_deneyi.m, lad_amaci).
+(10) Gradyan artırmanın küçültmeli biçimi. Friedman [31], Denklem 36, https://doi.org/10.1214/aos/1013203451 . Uygulama LightGBM 4.7.0 (lightgbm_model.py). 100 ağaç, 15 yaprak, öğrenme oranı 0.03, tohum 17. Kareli ve mutlak kayıp için aynı ayarlar.
+(11)–(12) LSTM hücre durumu ve gizli durum. (13) İki yönün son gizli durumlarından altı artışa doğrusal okuma. Chen ve ark. [26], Energy, 2025, https://doi.org/10.1016/j.energy.2025.138276 .
+(14)–(19) Tek katmanlı Transformer kodlayıcı: gömme ve öğrenilmiş konum matrisi (14), sorgu-anahtar-değer izdüşümleri (15), ölçeklenmiş nokta çarpımı dikkati (16), artık bağlantı ve katman normalizasyonu (17), ReLU ileri besleme (18), son konumdan doğrusal okuma (19). Ahmed ve ark. [37], Circuits Syst. Signal Process., 2023, https://doi.org/10.1007/s00034-023-02454-8 . Öğrenilmiş konum matrisi ve son konumdan okuma bu çalışmanın tercihidir (transformer_ileri.m, transformer_egit.m).
+(20)–(21) MAE ve RMSE. Messner ve ark. [9], Wind Energy, 2020, https://doi.org/10.1002/we.2497 .
+(22) Bant içindeki Aralık MAE farkı. (20)'den türetilmiştir.
+(23) Ağırlıklı izotonik regresyon. de Leeuw ve ark. [44], Denklem 2, J. Statist. Softw., 2009, https://doi.org/10.18637/jss.v032.i05 . 0.5 m/s aralık genişliği, en az 10 gözlem ve yüzde eşikleri bu çalışmanın tercihleridir (isletme_esikleri.m).
+(24)–(25) Güç eğrisi kuralı: gösterge ve gerçekte kullanılan tahmin. Bu çalışmanın seçim kuralıdır.
+(26) Eşit sayılı rastgele seçimin beklenen hata toplamı. Her tahmin anı k/n olasılıkla seçildiği için beklentinin doğrusallığından çıkar.
+
+5 ve 11 m/s: keşif aşamasından devralınan sabit sınırlar. Aralık doğrulaması her bandın içinde kullanılacak tahmini seçer. Yüzde 10 ve 90 kuralı, anma gücünün bu düzeylerini eğitim eğrisi üzerinde kesen hızları ayrıca hesaplar.
