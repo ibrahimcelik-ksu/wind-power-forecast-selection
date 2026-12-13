@@ -1,0 +1,14 @@
+{
+  "title": "Reproducibility package for Evaluating Power-Curve-Based Rules for Using Machine-Learning Wind Power Forecasts Instead of Persistence: A Multi-Site Intra-Hour Study",
+  "upload_type": "software",
+  "version": "1.1.0",
+  "creators": [{"name": "Celik, Ibrahim", "affiliation": "Kahramanmaras Sutcu Imam University", "orcid": "0000-0001-5923-554X"}],
+  "license": "cc-by-4.0",
+  "description": "Analysis code, model settings, preprocessing checks and derived aggregate results (daily error sums and summary tables) for the manuscript. Version 1.1.0 matches the submitted manuscript: it adds the larger-GRU robustness check, the source-site Transformer statistics, the LightGBM source script and a table that maps every table and figure of the paper to its folder. Confidential operator records of the anonymous source installation are not included. Public SCADA data are cited, not redistributed.",
+  "keywords": ["wind power forecasting", "persistence", "power curve", "GRU", "LightGBM", "Transformer", "SCADA"],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.16807304", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.16807551", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.20204946", "relation": "references", "scheme": "doi"}
+  ]
+}

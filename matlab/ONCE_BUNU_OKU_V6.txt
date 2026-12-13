@@ -1,0 +1,24 @@
+V6 - PYTHON/LIGHTGBM HATASI ICIN AYRILMIS IS AKISI
+=================================================
+ADIM 1 basarili: veri bolmeleri ve 10-90 esikleri dogrulandi.
+
+Sonraki secenekler:
+A) Python kurmadan MATLAB modellerini calistir:
+   ADIM2A_MATLAB_modellerini_calistir
+
+B) LightGBM dahil tam calistir:
+   Once ADIM2_python_kontrol
+   Kontrol basariliysa ADIM2B_LightGBM_dahil_tum_modeller
+
+R2024a destekli Python: 3.9 / 3.10 / 3.11.
+Ayrinti: PYTHON_LIGHTGBM_KURULUMU.txt
+
+V6 DEGISIKLIKLERI (kod mantigi degismedi)
+- Denklem_kaynaklari.txt makalenin son haline gore yeniden yazildi (26 denklem, makaledeki kaynaklar).
+- ag_egit.m aciklamasi: Denklem (2)-(8) ve (11)-(13).
+- veri/transformer_sekil_verileri.csv sekil numaralari makaleye gore 6-9 yapildi.
+- OKU_BENI.txt: Transformer referansi makaledeki [37], sekil ve Tablo IX aciklamalari guncellendi.
+- arsiv_kontrol.m: Tablo IX mesajinda kontrol edilen satirlar acik yazildi.
+- Kaynak tesisin adi pakette anonimlestirildi. Varsayilan veri dosyasi adi artik "source_site_data.xlsx".
+  Kendi Excel dosyanizi bu adla paket klasorune koyun, ya da komut dosya secme penceresini
+  actiginda dosyanizi secin, ya da tam yolunu verin: veri_dogrula("C:\tam\yol\dosya.xlsx")

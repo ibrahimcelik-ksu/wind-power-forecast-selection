@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code or the derived error summaries, please cite the associated article."
+title: "Reproducibility package for Evaluating Power-Curve-Based Rules for Using Machine-Learning Wind Power Forecasts Instead of Persistence: A Multi-Site Intra-Hour Study"
+type: software
+authors:
+  - family-names: "Celik"
+    given-names: "Ibrahim"
+    orcid: "https://orcid.org/0000-0001-5923-554X"
+    affiliation: "Kahramanmaras Sutcu Imam University"
+version: "1.1.0"
+date-released: "2026-12-13"
+license: CC-BY-4.0
+repository-code: "https://github.com/ibrahimcelik-ksu/wind-power-forecast-selection"

@@ -1,0 +1,31 @@
+MATLAB_Wind_Forecasting_Verified_v4
+===================================
+
+Bu surum v2/v3'te gorulen iki paketleme hatasini duzeltir:
+1) veri_dogrula parametresiz calisabilir.
+2) MATLAB R2024a datetime cagrisinda saniye acikca verilir.
+3) v3'te eksik kalan isletme_esikleri.m ve diger tum egitim bagimliliklari bu ZIP'e dahil edildi.
+
+ONEMLI:
+- v2 veya v3 klasorundeki dosyalari karistirmayin.
+- Bu ZIP'i YENI ve BOS bir klasore cikarin.
+- MATLAB Current Folder'i ZIP'ten cikan MATLAB_Wind_Forecasting_Verified_v4 klasoru yapin.
+- Ilk olarak sadece su komutu calistirin:
+
+    ADIM1_veriyi_dogrula
+
+source_site_data.xlsx paket klasorunde degilse dosya secme penceresi acilir.
+Basari durumunda beklenen degerler:
+  1.5 MW: egitim 10608, dogrulama 4285, test 11341, V10 4.3304006, V90 9.0837774
+  2.5 MW: egitim 10618, dogrulama 4458, test 12954, V10 4.8282015, V90 11.3686972
+ve en sonda:
+  VERI DOGRULAMA BASARILI
+
+Bundan sonra:
+    ADIM2_kaynak_modellerini_calistir
+
+LightGBM icin MATLAB'in Python ortami lightgbm ve scipy paketlerini gorebilmelidir.
+GRU/BiLSTM/Transformer icin Deep Learning Toolbox gerekir.
+LAD icin Optimization Toolbox gerekir.
+
+Bu paket veri dosyanizi icermiyor.
